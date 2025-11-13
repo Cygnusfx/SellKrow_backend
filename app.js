@@ -20,6 +20,10 @@ app.get("/", (req, res) => {
   res.send("Backend is working fine!");
 });
 
+app.get("/api", (req, res) => {
+  res.send("Api mast chal reh h!");
+});
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
