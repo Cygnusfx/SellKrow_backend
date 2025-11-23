@@ -4,6 +4,9 @@ import cors from "cors";
 import userRoutes from "./src/routes/userRoutes.js";
 import registerRoutes from "./src/routes/registerRoutes.js";
 import loginRoutes from "./src/routes/loginRouter.js";
+import postRoutes from "./src/routes/postRoutes.js";
+import likeRoutes from "./src/routes/likeRoutes.js";
+import mapRoutes from "./src/routes/mapRoutes.js";
 
 const app = express();
 
@@ -15,17 +18,20 @@ app.use(express.json());
 app.use("/api/register", registerRoutes);
 app.use("/api/login", loginRoutes);
 app.use("/api/user", userRoutes);
+app.use("/api/post", postRoutes);
+app.use("/api/like", likeRoutes);
+app.use("/api/map", mapRoutes);
 
 app.get("/", (req, res) => {
-  res.send("Backend is working fine!");
+    res.send("Backend is working fine!");
 });
 
 app.get("/api", (req, res) => {
-  res.send("Api mast chal reh h!");
+    res.send("Api mast chal reh h!");
 });
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+    console.log(`Server is running on port ${PORT}`);
 });

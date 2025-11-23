@@ -1,6 +1,5 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../lib/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -10,44 +9,78 @@ datasource db {
 }
 
 model User {
-  id         String    @id @default(cuid())
-  authorName String?
-  email      String    @unique
-  password   String?
-  listings   Listing[]
-  likes      Like[]
-  views      Viewer[]
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
+  id          String    @id @default(cuid())
+  authorName  String?
+  username    String?   @unique
+  email       String    @unique
+  password    String?
+  location    String?
+  avatarUrl   String?
+  latitude    Float?
+  longitude   Float?
+  address     String?
+  description String?
+  listings    Listing[] @relation("UserListings")
+  likes       Like[]
+  views       Viewer[]  @relation("UserViews")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
 }
 
 model Listing {
-  id          String   @id @default(cuid())
-  title       String
-  description String
-  price       Float
-  views       Viewer[]
-  likes       Like[]
-  user        User     @relation(fields: [userId], references: [id])
-  userId      String
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String         @id @default(cuid())
+  title        String?
+  description  String?
+  mediaUrls    Media[]
+  adData       Json?
+  price        Float?
+  latitude     Float?
+  longitude    Float?
+  address      Json?
+  startingDate DateTime?
+  endingDate   DateTime?
+  status       ListingStatus? @default(Active)
+  views        Viewer[]
+  likes        Like[]
+  user         User           @relation("UserListings", fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([latitude, longitude])
+}
+
+enum ListingStatus {
+  Active
+  Sold
+  Expired
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  listingId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Viewer {
   id        String   @id @default(cuid())
-  listing   Listing  @relation(fields: [listingId], references: [id])
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
   listingId String
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation("UserViews", fields: [userId], references: [id], onDelete: Cascade)
   userId    String
   viewedAt  DateTime @default(now())
 }
 
 model Like {
   id        String   @id @default(cuid())
-  listing   Listing  @relation(fields: [listingId], references: [id])
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
   listingId String
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId    String
   likedAt   DateTime @default(now())
+
+  @@unique([userId, listingId])
 }
