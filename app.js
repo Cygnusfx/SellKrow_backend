@@ -7,8 +7,11 @@ import loginRoutes from "./src/routes/loginRouter.js";
 import postRoutes from "./src/routes/postRoutes.js";
 import likeRoutes from "./src/routes/likeRoutes.js";
 import mapRoutes from "./src/routes/mapRoutes.js";
+import cronRoutes from "./src/routes/cronRoutes.js";
+import chatRoutes from "./src/routes/chatRoutes.js";
 
-const app = express();
+
+export const app = express();
 
 dotenv.config();
 
@@ -21,6 +24,8 @@ app.use("/api/user", userRoutes);
 app.use("/api/post", postRoutes);
 app.use("/api/like", likeRoutes);
 app.use("/api/map", mapRoutes);
+app.use("/api/cron", cronRoutes);
+app.use("/api/chats", chatRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working fine!");
@@ -30,8 +35,8 @@ app.get("/api", (req, res) => {
     res.send("Api mast chal reh h!");
 });
 
-const PORT = process.env.PORT || 5000;
+// const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+// app.listen(PORT, () => {
+//     console.log(`Server is running on port ${PORT}`);
+// });

@@ -64,7 +64,14 @@ export const userData = async (req, res) => {
 
                     }
                 },
-                views: true
+                views: true,
+                conversations: {
+                    select: {
+                        participants: {
+                            select: {id: true, authorName: true, avatarUrl: true, description: true, username: true}
+                        }
+                    }
+                }
             },
         });
         if (!user) {

@@ -91,6 +91,7 @@ export const getHomePosts = async (req, res) => {
                      LEFT JOIN "Like" lk ON lk."listingId" = l.id
             WHERE l."latitude" IS NOT NULL
               AND l."longitude" IS NOT NULL
+              AND l.status = 'Active'
             GROUP BY l.id
             ORDER BY distance ASC;
         `;
@@ -144,3 +145,19 @@ export const getPostById = async (req, res) => {
         });
     }
 }
+
+export const deletePostById = async (req, res) => {
+    try {
+        const {postId} = req.body;
+        console.log(postId);
+        const deletedListing = await prisma.listing.delete({
+            where: {
+                id: postId,
+            },
+        });
+        console.log(deletedListing);
+        return res.status(200).json({message: "Listing deleted successfully", deletedListing});
+    } catch (error) {
+        return res.status(500).json({message: 'Internal server error', error: error.message});
+    }
+};

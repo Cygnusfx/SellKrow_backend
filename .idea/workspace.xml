@@ -5,15 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9f563fcc-aab4-49d8-ba51-adc656bab2c0" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/config/prisma.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/prisma.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/loginController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/loginController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/registerController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/registerController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/loginRouter.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/loginRouter.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/registerRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/registerRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/userRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/userRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/postController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/postController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/userController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/userController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/routes/postRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/postRoutes.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,6 +56,11 @@
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Coding\SellKrow_backend" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -81,7 +85,16 @@
       <workItem from="1763706520037" duration="16190000" />
       <workItem from="1763730199363" duration="5389000" />
       <workItem from="1763790958018" duration="10146000" />
-      <workItem from="1763877822415" duration="1040000" />
+      <workItem from="1763877822415" duration="2569000" />
+      <workItem from="1763884846042" duration="167000" />
+      <workItem from="1764150041349" duration="4337000" />
+      <workItem from="1764225637591" duration="1556000" />
+      <workItem from="1764406287865" duration="721000" />
+      <workItem from="1764418675530" duration="2123000" />
+      <workItem from="1764776434904" duration="2000" />
+      <workItem from="1764915922499" duration="209000" />
+      <workItem from="1764918182774" duration="8505000" />
+      <workItem from="1765003289902" duration="18626000" />
     </task>
     <servers />
   </component>
