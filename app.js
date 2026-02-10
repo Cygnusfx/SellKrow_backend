@@ -9,6 +9,8 @@ import likeRoutes from "./src/routes/likeRoutes.js";
 import mapRoutes from "./src/routes/mapRoutes.js";
 import cronRoutes from "./src/routes/cronRoutes.js";
 import chatRoutes from "./src/routes/chatRoutes.js";
+import messageRoutes from "./src/routes/messageRoutes.js";
+import changePasswordRoutes from "./src/routes/changePasswordRoutes.js";
 
 
 export const app = express();
@@ -26,6 +28,8 @@ app.use("/api/like", likeRoutes);
 app.use("/api/map", mapRoutes);
 app.use("/api/cron", cronRoutes);
 app.use("/api/chats", chatRoutes);
+app.use("/api/msg", messageRoutes);
+app.use("/api/change_password", changePasswordRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is working fine!");

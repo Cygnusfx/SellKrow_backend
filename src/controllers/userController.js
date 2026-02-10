@@ -67,9 +67,11 @@ export const userData = async (req, res) => {
                 views: true,
                 conversations: {
                     select: {
+                        id: true,
                         participants: {
-                            select: {id: true, authorName: true, avatarUrl: true, description: true, username: true}
-                        }
+                            select: {id: true, authorName: true, avatarUrl: true, description: true, username: true,}
+                        },
+                        post: {select: {id: true, title: true, mediaUrls: true}}
                     }
                 }
             },
@@ -105,7 +107,7 @@ export const updateUser = async (req, res) => {
             },
 
         });
-        console.log("Updated user:", updatedUser);
+
         return res.status(200).json({
             message: "User updated successfully"
         })
@@ -129,7 +131,7 @@ export const updateAvatar = async (req, res) => {
             where: {email: email},
             data: {avatarUrl: avatarUrl === undefined ? undefined : avatarUrl},
         });
-        console.log("Updated user", user);
+
         res.status(200).json({message: "Profile pic updated", user});
 
     } catch (err) {
@@ -137,3 +139,22 @@ export const updateAvatar = async (req, res) => {
         res.status(400).json({error: err.message});
     }
 };
+
+export const deleteUserById = async (req, res) => {
+    try {
+        const {userId} = req.body;
+        console.log("Deleting user with ID:", userId);
+        const user = await prisma.user.findUnique({
+            where: {id: userId},
+        });
+        if (!user) return res.status(404).json({error: "User not found"});
+        const deletedUser = await prisma.user.update({
+            where: {id: userId},
+            data: {is_deleted: true},
+        });
+
+        return res.status(200).json({message: "User deleted successfully"});
+    } catch (e) {
+        res.status(400).json({error: e.message});
+    }
+}

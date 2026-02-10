@@ -8,7 +8,7 @@ const server = http.createServer(app);
 const io = new Server(server, {cors: {origin: '*'}});
 
 
-export const createConversation = async (user1, user2, socket) => {
+export const createConversation = async (user1, user2, postId, socket) => {
     try {
 
         if (!user1 || !user2) {
@@ -18,6 +18,7 @@ export const createConversation = async (user1, user2, socket) => {
         // 1. Check if any conversation exists between these 2 users
         const existing = await prisma.conversation.findFirst({
             where: {
+                listingId: postId,  // <-- ADD THIS
                 participants: {
                     some: {id: user1},
                 },
@@ -29,6 +30,7 @@ export const createConversation = async (user1, user2, socket) => {
             },
             include: {
                 participants: true,
+                post: true
             },
         });
 
@@ -42,11 +44,13 @@ export const createConversation = async (user1, user2, socket) => {
             data: {
                 participants: {
                     connect: [{id: user1}, {id: user2}],
+                }, post: {
+                    connect: {id: postId},
                 },
             },
-            include: {participants: true},
+            include: {participants: true, post: true},
         });
-        console.log(conversation);
+        // console.log(conversation);
         socket.emit('convo_created', {conversation});
     } catch (err) {
         console.error(err);
@@ -57,15 +61,16 @@ export const createConversation = async (user1, user2, socket) => {
 let onlineUsers = {};
 io.on('connection', (socket) => {
     const userId = socket.handshake.auth?.user;
-    console.log('connected', userId);
+    // console.log('connected', userId);
     const senderId = socket.handshake.auth?.user?.senderId;
     const receiverId = socket.handshake.auth?.user?.receiverId;
+    const postId = socket.handshake.auth?.user?.postId;
     onlineUsers[senderId] = socket.id;
 
     // track socket by user id (simple map) for direct messaging
     socket.join(`user:${userId}`);
 
-    createConversation(senderId, receiverId, socket);
+    createConversation(senderId, receiverId, postId, socket);
     // join conversation rooms (optional: fetch and join recent convos)
     // you can ask client to emit 'join_conversation' when opening DM
 
@@ -76,6 +81,51 @@ io.on('connection', (socket) => {
     socket.on('leave_conversation', (conversationId) => {
         socket.leave(`conversation:${conversationId}`);
     });
+
+    socket.on('delete_message', async (payload) => {
+        try {
+            const {messageId} = payload;
+            // console.log(messageId);
+
+            const message = await prisma.message.findUnique({
+                where: {id: messageId},
+            });
+            if (!message) socket?.emit('message_notFound', {error: "Message not found"});
+
+
+            const deletedMessage = await prisma.message.delete({
+                where: {id: messageId}
+            });
+            // console.log(deletedMessage);
+
+            const new_conversation = await prisma.conversation.findUnique({
+                where: {id: deletedMessage?.conversationId},
+                include: {
+                    participants: {
+                        select: {id: true, authorName: true},
+                    },
+                },
+            });
+
+            // 4. Notify all users EXCEPT the sender
+            new_conversation.participants.forEach((p) => {
+                if (p.id !== senderId) {
+                    io.to(onlineUsers[p.id]).emit("deleted_text_notification", {
+                        // conversationId,
+                        messagePreview: message.text,
+                        from: senderId,
+                        status: 'deleted',
+                        timestamp: new Date(),
+                        name: p.authorName,
+                        messageId: message.id,
+                    });
+                }
+            });
+
+        } catch (err) {
+            console.error('error deleting message', err);
+        }
+    })
 
 
     // client sends message object { conversationId, text, tempId? }
@@ -101,7 +151,7 @@ io.on('connection', (socket) => {
                 where: {id: conversationId},
                 include: {
                     participants: {
-                        select: {id: true},
+                        select: {id: true, authorName: true},
                     },
                 },
             });
@@ -115,11 +165,13 @@ io.on('connection', (socket) => {
                         from: senderId,
                         status: 'received',
                         timestamp: new Date(),
+                        name: p.authorName,
+                        messageId: message.id,
                     });
                 }
             });
 
-            socket.emit('message_sent', {message: message, status: 'sent', timestamp: new Date()});
+            socket.emit('message_sent', {message: message, status: 'sent', timestamp: new Date(), id: message.id});
 
             // 5. Acknowledge sender
             // if (ack) ack({ok: true, message});

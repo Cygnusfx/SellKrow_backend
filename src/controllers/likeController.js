@@ -19,7 +19,7 @@ export const likePost = async (req, res) => {
                     id: existingLike.id,
                 },
             });
-            console.log("Post unliked:", {userId, postId});
+            // console.log("Post unliked:", {userId, postId});
             return res.status(200).json({
                 message: "Post unliked successfully",
                 liked: false,
@@ -31,7 +31,7 @@ export const likePost = async (req, res) => {
                     listingId: postId,
                 },
             });
-            console.log("Post liked:", {userId, postId});
+            // console.log("Post liked:", {userId, postId});
             return res.status(200).json({
                 message: "Post liked successfully",
                 liked: true,

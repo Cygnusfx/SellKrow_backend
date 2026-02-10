@@ -27,6 +27,7 @@ model User {
   updatedAt     DateTime       @updatedAt
   conversations Conversation[] @relation("UserConversations")
   messages      Message[]
+  is_deleted    Boolean        @default(false)
 }
 
 model Listing {
@@ -48,6 +49,7 @@ model Listing {
   userId       String
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
+  Conversation Conversation[]
 
   @@index([latitude, longitude])
 }
@@ -91,14 +93,16 @@ model Conversation {
   id           String    @id @default(cuid())
   participants User[]    @relation("UserConversations")
   messages     Message[]
+  post         Listing?  @relation(fields: [listingId], references: [id])
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
+  listingId    String?
 }
 
 model Message {
   id             String       @id @default(cuid())
   conversationId String
-  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   senderId       String
   sender         User         @relation(fields: [senderId], references: [id])
   text           String?

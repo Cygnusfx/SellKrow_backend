@@ -16,7 +16,7 @@ export const createListing = async (req, res) => {
             userId,
         } = req.body;
 
-        console.log(req.body);
+        // console.log(req.body);
 
         const listing = await prisma.listing.create({
             data: {
@@ -53,7 +53,7 @@ export const createListing = async (req, res) => {
             }, // optional, shows user + media in response
         });
 
-        console.log('Listing created successfully:', listing);
+        // console.log('Listing created successfully:', listing);
         return res.status(201).json({
             message: 'Listing created successfully',
             listing,
@@ -69,12 +69,32 @@ export const createListing = async (req, res) => {
 
 export const getHomePosts = async (req, res) => {
     const {latitude, longitude} = req.query;
-    console.log(latitude, longitude);
+    // console.log(latitude, longitude);
 
     try {
         const lat = parseFloat(latitude);
         const lng = parseFloat(longitude);
 
+        // const listings = await prisma.$queryRaw`
+        //     SELECT l.*,
+        //            json_agg(DISTINCT m.*) FILTER (WHERE m.id IS NOT NULL) AS "mediaUrls", json_agg(DISTINCT lk.*) FILTER (WHERE lk.id IS NOT NULL) AS "likes", (
+        //         6371 * acos(
+        //                 cos(radians(${lat}))
+        //                     * cos(radians(CAST(l."latitude" AS DOUBLE PRECISION)))
+        //                     * cos(radians(CAST(l."longitude" AS DOUBLE PRECISION)) - radians(${lng}))
+        //                     + sin(radians(${lat}))
+        //                     * sin(radians(CAST(l."latitude" AS DOUBLE PRECISION)))
+        //                )
+        //         ) AS distance
+        //     FROM "Listing" l
+        //              LEFT JOIN "Media" m ON m."listingId" = l.id
+        //              LEFT JOIN "Like" lk ON lk."listingId" = l.id
+        //     WHERE l."latitude" IS NOT NULL
+        //       AND l."longitude" IS NOT NULL
+        //       AND l.status = 'Active'
+        //     GROUP BY l.id
+        //     ORDER BY distance ASC;
+        // `;
         const listings = await prisma.$queryRaw`
             SELECT l.*,
                    json_agg(DISTINCT m.*) FILTER (WHERE m.id IS NOT NULL) AS "mediaUrls", json_agg(DISTINCT lk.*) FILTER (WHERE lk.id IS NOT NULL) AS "likes", (
@@ -87,11 +107,13 @@ export const getHomePosts = async (req, res) => {
                        )
                 ) AS distance
             FROM "Listing" l
+                     JOIN "User" u ON u.id = l."userId"
                      LEFT JOIN "Media" m ON m."listingId" = l.id
                      LEFT JOIN "Like" lk ON lk."listingId" = l.id
             WHERE l."latitude" IS NOT NULL
               AND l."longitude" IS NOT NULL
               AND l.status = 'Active'
+              AND u."is_deleted" = false
             GROUP BY l.id
             ORDER BY distance ASC;
         `;
@@ -149,15 +171,48 @@ export const getPostById = async (req, res) => {
 export const deletePostById = async (req, res) => {
     try {
         const {postId} = req.body;
-        console.log(postId);
+        // console.log(postId);
         const deletedListing = await prisma.listing.delete({
             where: {
                 id: postId,
             },
         });
-        console.log(deletedListing);
+        // console.log(deletedListing);
         return res.status(200).json({message: "Listing deleted successfully", deletedListing});
     } catch (error) {
         return res.status(500).json({message: 'Internal server error', error: error.message});
     }
 };
+
+export const updateListingStatus = async (req, res) => {
+    try {
+        const {postId, status} = req.body;
+        // console.log(postId, status);
+        const validStatuses = ["Active", "Sold", "Expired"];
+        if (!validStatuses.includes(status)) {
+            return res.status(400).json({message: "Invalid status value"});
+        }
+
+        const listing = await prisma.listing.findUnique({
+            where: {
+                id: postId,
+            },
+        });
+        if (listing?.status === "Expired" || listing?.status === "Sold") {
+            return res.status(404).json({message: "Either listing is already expired or sold"});
+        }
+
+        const updatedListing = await prisma.listing.update({
+            where: {
+                id: postId,
+            },
+            data: {
+                status: "Sold",
+            },
+        });
+        // console.log(updatedListing);
+        return res.status(200).json({message: "Listing status updated successfully", updatedListing});
+    } catch (e) {
+        res.status(500).json({message: 'Internal server error', error: e.message});
+    }
+}

@@ -23,7 +23,6 @@ export const createUser = async (req, res) => {
         });
 
         const {password: _, ...userWithoutPassword} = user;
-        console.log(userWithoutPassword);
         return res.status(200).json({message: "Successfully registered", user: userWithoutPassword});
     } catch (error) {
         console.error("Error creating user:", error);
