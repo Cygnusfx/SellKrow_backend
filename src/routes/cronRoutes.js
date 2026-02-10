@@ -5,6 +5,6 @@ import tokenVerify from "../middleware/tokenVerify.js";
 
 const router = express.Router();
 
-router.post('/expire_listings', tokenVerify, expireListings);
+router.post('/expire_listings', expireListings);
 
 export default router;

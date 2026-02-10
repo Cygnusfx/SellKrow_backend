@@ -5,6 +5,6 @@ import tokenVerify from "../middleware/tokenVerify.js";
 
 const router = express.Router();
 
-router.post('/create', tokenVerify, createUser);
+router.post('/create', createUser);
 
 export default router;

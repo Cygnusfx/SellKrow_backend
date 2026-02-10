@@ -4,26 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9f563fcc-aab4-49d8-ba51-adc656bab2c0" name="Changes" comment="">
+    <list default="true" id="9f563fcc-aab4-49d8-ba51-adc656bab2c0" name="Changes" comment="final commit">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/socket.js" beforeDir="false" afterPath="$PROJECT_DIR$/socket.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/chatController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/chatController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/likeController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/likeController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/loginController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/loginController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/mapController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/mapController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/postController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/postController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/registerController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/registerController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/controllers/userController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/userController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/middleware/tokenVerify.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/middleware/tokenVerify.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/chatRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/chatRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/cronRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/cronRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/likeRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/likeRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/mapRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/mapRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/postRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/postRoutes.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/routes/registerRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/registerRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/userRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/userRoutes.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,8 +95,18 @@
       <workItem from="1765437177354" duration="89000" />
       <workItem from="1765437424844" duration="327000" />
       <workItem from="1770531023678" duration="16281000" />
-      <workItem from="1770709891220" duration="8021000" />
+      <workItem from="1770709891220" duration="10601000" />
+      <workItem from="1770739391275" duration="1722000" />
     </task>
+    <task id="LOCAL-00001" summary="final commit">
+      <option name="closed" value="true" />
+      <created>1770734507045</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1770734507045</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -135,6 +128,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="final commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="final commit" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
