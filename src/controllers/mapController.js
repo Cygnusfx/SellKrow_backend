@@ -50,12 +50,12 @@ export const getMapListings = async (req, res) => {
                      LEFT JOIN "Like" lk ON lk."listingId" = l.id
             WHERE l."latitude" IS NOT NULL
               AND l."longitude" IS NOT NULL
+              AND l."status" = 'Active'
               AND u."is_deleted" = false
-              AND (
-                ${search === "" ? true : false}
-                    OR l."adData" ->> 'category' ILIKE ${'%' + search + '%'}
-                    OR l."adData" ->> 'subcategory' ILIKE ${'%' + search + '%'}
-                    OR l.title ILIKE ${'%' + search + '%'}
+              AND (${search === "" ? true : false}
+                OR l."adData" ->> 'category' ILIKE ${'%' + search + '%'}
+                OR l."adData" ->> 'subcategory' ILIKE ${'%' + search + '%'}
+                OR l.title ILIKE ${'%' + search + '%'}
                 )
             GROUP BY l.id
             ORDER BY distance ASC;
@@ -102,6 +102,7 @@ export const getMapBasedListings = async (req, res) => {
                          LEFT JOIN "Media" m ON m."listingId" = l.id
                          LEFT JOIN "Like" lk ON lk."listingId" = l.id
                 WHERE u."is_deleted" = false -- ✅ ADD
+                  AND l."status" = 'Active'
                   AND (
                     l."adData" ->> 'category' ILIKE ${'%' + search + '%'}
                         OR l."adData" ->> 'subcategory' ILIKE ${'%' + search + '%'}
@@ -166,6 +167,7 @@ export const getMapBasedListings = async (req, res) => {
                      LEFT JOIN "Like" lk ON lk."listingId" = l.id
             WHERE l."latitude" IS NOT NULL
               AND l."longitude" IS NOT NULL
+              AND l."status" = 'Active'
               AND u."is_deleted" = false -- ✅ ADD
               AND (
                 ${search === "" ? true : false}

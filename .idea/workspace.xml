@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9f563fcc-aab4-49d8-ba51-adc656bab2c0" name="Changes" comment="final commit">
+    <list default="true" id="9f563fcc-aab4-49d8-ba51-adc656bab2c0" name="Changes" comment="final fix removed tokeyverify">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/registerRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/registerRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/controllers/mapController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/controllers/mapController.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -96,7 +96,8 @@
       <workItem from="1765437424844" duration="327000" />
       <workItem from="1770531023678" duration="16281000" />
       <workItem from="1770709891220" duration="10601000" />
-      <workItem from="1770739391275" duration="1722000" />
+      <workItem from="1770739391275" duration="2326000" />
+      <workItem from="1770813888682" duration="1744000" />
     </task>
     <task id="LOCAL-00001" summary="final commit">
       <option name="closed" value="true" />
@@ -106,7 +107,15 @@
       <option name="project" value="LOCAL" />
       <updated>1770734507045</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="final fix removed tokeyverify">
+      <option name="closed" value="true" />
+      <created>1770741515369</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1770741515369</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -131,7 +140,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="final commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="final commit" />
+    <MESSAGE value="final fix removed tokeyverify" />
+    <option name="LAST_COMMIT_MESSAGE" value="final fix removed tokeyverify" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
